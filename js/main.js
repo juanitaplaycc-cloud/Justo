@@ -102,6 +102,7 @@ function crearBotonPedido(variedad, clase) {
   enlace.href = enlaceWhatsApp(accion.mensaje);
   enlace.target = "_blank";
   enlace.rel = "noopener";
+    enlace.dataset.variedad = variedad.nombre;
   return enlace;
 }
 
@@ -355,6 +356,21 @@ function iniciarPortada() {
   }
 }
 
+// ============================================================
+// META PIXEL: registra un contacto cada vez que alguien toca un botón de WhatsApp
+// ============================================================
+function iniciarPixel() {
+  document.addEventListener("click", (evento) => {
+    const enlace = evento.target.closest('a[href^="https://wa.me/"]');
+    if (!enlace || typeof fbq !== "function") return;
+
+    fbq("track", "Contact", {
+      content_name: enlace.dataset.variedad || "General",
+      content_category: "WhatsApp",
+    });
+  });
+}
+
 
 // ============================================================
 // 7. INICIO
@@ -368,4 +384,5 @@ document.addEventListener("DOMContentLoaded", () => {
   escalonarGrupos();
   observarRevelados();
   iniciarPortada();
+    iniciarPixel();
 });
