@@ -21,11 +21,11 @@
    ============================================================ */
 
 /* ---------- 1. Tipografías y variables ---------- */
-@font-face { font-family: "Knockout"; src: url("../fonts/Knockout-91.otf") format("opentype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("../fonts/Figtree-Light.ttf") format("truetype"); font-weight: 300; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("../fonts/Figtree-Light.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("../fonts/Figtree-Light.ttf") format("truetype"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("../fonts/Figtree-Light.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Knockout"; src: url("/fonts/Knockout-91.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/fonts/Figtree-Light.ttf") format("ttf"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/fonts/figtree-regular.ttf") format("ttf"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/fonts/figtree-medium.ttf") format("ttf"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/fonts/figtree-semibold.ttf") format("ttf"); font-weight: 600; font-display: swap; }
 
 :root {
   --negro: #0d0d0c;          /* fondo de la página principal */
@@ -441,3 +441,142 @@ a { color: inherit; }
   .pie__grid { grid-template-columns: 1fr; }
   .hero__acciones .btn { flex: 1 1 100%; }
 }
+
+
+/* ============================================================
+   15. Botones con logo (WhatsApp e Instagram)
+   Los logos son máscaras: toman el color del texto (currentColor).
+   ============================================================ */
+.ico {
+  display: inline-block; flex: none; width: 1.5em; height: 1.5em; background: currentColor;
+  -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat;
+}
+.ico--wa { --m: url("/img/icono-whatsapp.svg"); }
+.ico--ig { --m: url("/img/icono-instagram.svg"); }
+
+.btn-ico {
+  display: inline-grid; place-items: center; flex: none; width: 54px; height: 54px; border-radius: 50%;
+  border: 1px solid transparent; text-decoration: none; cursor: pointer;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.btn-ico .ico { width: 27px; height: 27px; }
+.btn-ico:hover { transform: translateY(-2px); }
+.btn-ico--mini { width: 44px; height: 44px; }
+.btn-ico--mini .ico { width: 22px; height: 22px; }
+
+.btn-ico--crema { background: var(--crema); color: var(--negro-marca); }
+.btn-ico--crema:hover { background: var(--blanco); }
+.btn-ico--borde { background: transparent; color: inherit; border-color: currentColor; }
+.btn-ico--borde:hover { background: var(--tx, var(--crema)); color: var(--bg, var(--negro-marca)); border-color: var(--tx, var(--crema)); }
+.btn-ico--negro { background: var(--negro-marca); color: var(--crema); }
+.btn-ico--negro:hover { background: var(--negro); }
+
+.hero__acciones, .cierre__botones, .pie__redes { align-items: center; }
+.hero__acciones .btn-ico, .cierre__in .btn-ico { width: 60px; height: 60px; }
+.hero__acciones .btn-ico .ico, .cierre__in .btn-ico .ico { width: 30px; height: 30px; }
+.cierre__in > .reveal { display: flex; justify-content: center; }
+
+.pie__redes { display: flex; gap: 0.8rem; }
+
+/* La carta de variedades usa el logo como botón */
+.fila .btn-ico { width: 48px; height: 48px; background: transparent; color: inherit; border-color: currentColor; padding: 0; }
+.fila .btn-ico .ico { width: 24px; height: 24px; }
+.fila:hover .btn-ico { background: var(--inv-tx); color: var(--inv-bg); border-color: var(--inv-tx); }
+.panel__cuerpo .btn-ico { width: 56px; height: 56px; }
+
+/* Botón flotante: solo el logo de WhatsApp */
+.flotante {
+  display: grid; place-items: center; width: 60px; height: 60px; padding: 0; border-radius: 50%; font-size: 0;
+}
+.flotante .ico { width: 30px; height: 30px; }
+
+
+/* ============================================================
+   16. Ajustes para celulares y tablets
+   Celular: hasta 720 px. Tablet: de 721 px a 1000 px.
+   ============================================================ */
+
+/* Títulos que se adaptan mejor a pantallas pequeñas */
+h1 { font-size: clamp(2.15rem, 9.2vw, 7.6rem); }
+h2 { font-size: clamp(1.9rem, 5vw, 4.2rem); }
+.hero--interior h1 { font-size: clamp(2.1rem, 8vw, 5.6rem); }
+.cierre h2 { font-size: clamp(2.1rem, 7vw, 6rem); }
+
+/* Tablets */
+@media (min-width: 641px) and (max-width: 880px) {
+  .lanz { grid-template-columns: repeat(2, 1fr); }
+  .panel__cuerpo h3 { font-size: clamp(1.8rem, 4.4vw, 2.4rem); }
+  .pasos, .info-3 { grid-template-columns: repeat(3, 1fr); }
+  .fila { grid-template-columns: 160px minmax(0, 1fr); }
+  .fila .media { width: 160px; }
+}
+
+/* Menú de navegación en celular y tablet vertical */
+@media (max-width: 880px) {
+  :root { --alto-cabecera: 68px; }
+  .cabecera__logo img { height: 42px; }
+  .cabecera--fija .cabecera__logo img { height: 38px; }
+  .menu-btn { margin-right: -10px; }
+
+  .menu {
+    justify-content: flex-start; gap: 1.6rem; overflow-y: auto;
+    padding: calc(var(--alto-cabecera) + 28px) var(--margen) 40px;
+  }
+  .menu ul { width: 100%; gap: 0; }
+  .menu li { border-bottom: 1px solid rgba(255, 250, 227, 0.16); }
+  .menu li:first-child { border-top: 1px solid rgba(255, 250, 227, 0.16); }
+  .menu a:not(.btn) {
+    display: block; padding: 0.7rem 0; background: none;
+    font-size: clamp(1.55rem, 5.6vw, 2rem); line-height: 1.1;
+  }
+  .menu .btn-ico { width: 52px; height: 52px; }
+}
+
+/* Celulares */
+@media (max-width: 720px) {
+  body { font-size: 1rem; }
+  .seccion { padding-block: 56px; }
+  .cierre { padding-block: 72px; }
+  .seccion__cab { margin-bottom: 32px; }
+  .hero:not(.hero--interior) { padding: calc(var(--alto-cabecera) + 28px) 0 44px; }
+  .hero--interior { padding: calc(var(--alto-cabecera) + 40px) 0 44px; }
+  .hero__texto { font-size: 1.05rem; margin-bottom: 1.6rem; }
+  .hero__acciones { flex-wrap: nowrap; gap: 0.8rem; }
+  .hero__acciones .btn { flex: 1 1 auto; padding-inline: 1.2em; }
+  .btn { padding: 1em 1.5em; font-size: 0.98rem; }
+  .franja { padding-block: 32px; }
+  .franja__grid { gap: 1.4rem; }
+  .pasos__num { font-size: 3.4rem; margin-bottom: 0.8rem; }
+  .faq__q { padding: 1.2rem 0; font-size: 1.35rem; }
+  .faq__a p { padding-bottom: 1.3rem; }
+  .metodo { padding-block: 28px; }
+  .pie { padding-top: 44px; }
+  .pie__legal { margin-top: 32px; }
+  .flotante { width: 54px; height: 54px; }
+  .flotante .ico { width: 27px; height: 27px; }
+  .fila:hover .btn-ico { background: transparent; color: inherit; border-color: currentColor; }
+}
+
+/* Celulares muy pequeños */
+@media (max-width: 380px) {
+  :root { --margen: 18px; }
+  .btn { padding: 0.95em 1.2em; font-size: 0.95rem; }
+  .filtro { padding: 0.65em 1.1em; font-size: 0.9rem; }
+}
+
+
+/* ============================================================
+   17. Correcciones finales
+   ============================================================ */
+
+/* El logo de WhatsApp dentro del menú conserva su círculo */
+.menu a.btn-ico {
+  display: inline-grid; padding: 0; background: var(--crema); color: var(--negro-marca);
+  font-size: inherit; line-height: 1; border-bottom: 0;
+}
+.menu a.btn-ico:hover { background: var(--blanco); }
+
+/* Página de inicio: la marca de agua no debe ensanchar la página */
+.seccion--inicio { position: relative; overflow: hidden; padding-top: calc(var(--alto-cabecera) + clamp(32px, 6vw, 88px)); }
+.seccion--inicio > .contenedor { position: relative; z-index: 1; }
+.inicio__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; margin-top: clamp(32px, 4vw, 56px); }

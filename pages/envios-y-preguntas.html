@@ -52,7 +52,7 @@ src="https://www.facebook.com/tr?id=1586245493268832&ev=PageView&noscript=1"
       </a>
       <nav class="menu" id="menu" aria-label="Principal">
         <ul><li><a href="./cafes.html">Cafés</a></li><li><a href="./arte-del-cafe.html">El arte del café</a></li><li><a href="./envios-y-preguntas.html" aria-current="page">Envíos y preguntas</a></li><li><a href="./nosotros.html">Nosotros</a></li></ul>
-        <a class="btn btn--crema btn--mini" href="https://wa.me/573161965960?text=Hola%2C%20quiero%20conocer%20los%20caf%C3%A9s%20de%20Justo%20y%20saber%20qu%C3%A9%20variedades%20hay%20disponibles." target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        <a class="btn-ico btn-ico--crema" href="https://wa.me/573161965960?text=Hola%2C%20quiero%20conocer%20los%20caf%C3%A9s%20de%20Justo%20y%20saber%20qu%C3%A9%20variedades%20hay%20disponibles." target="_blank" rel="noopener" aria-label="WhatsApp +57 316 196 5960" title="WhatsApp"><span class="ico ico--wa" aria-hidden="true"></span></a>
       </nav>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
         <span class="sr">Abrir menú</span><i></i><i></i>
@@ -90,6 +90,11 @@ src="https://www.facebook.com/tr?id=1586245493268832&ev=PageView&noscript=1"
           <p class="reveal">Si no encuentras tu respuesta, escríbenos.</p>
           <div class="reveal"><a class="btn btn--negro" href="https://wa.me/573161965960?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20los%20caf%C3%A9s%20de%20Justo." target="_blank" rel="noopener">Hacer otra pregunta</a></div>
         </div>
+
+         <div class="faq__item reveal">
+        <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-q-1">¿Porqué no están disponibles las variedades de café en Justo durante todo el año?<span class="faq__mas" aria-hidden="true"></span></button></h3>
+        <div class="faq__a" id="faq-1" role="region" aria-labelledby="faq-q-1"><div><p>La frescura del café lo es todo. Es por esto que nos especializamos en microlotes que resaltan su frescura, calidad y aroma de siempre cafés frescos. Por esto las variedades están disponibles por tiempo limitado, sí quieres saber cuales son las variedadas que tenemos en este momento en stock, escríbenos vía WhatsApp. </p></div></div>
+      </div>
         <div class="faq ">
       <div class="faq__item reveal">
         <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-0" id="faq-q-0">¿Hacen envíos a toda Colombia?<span class="faq__mas" aria-hidden="true"></span></button></h3>
@@ -164,13 +169,13 @@ src="https://www.facebook.com/tr?id=1586245493268832&ev=PageView&noscript=1"
         <p class="reveal">Elige un lote y pídelo por WhatsApp. Enviamos a toda Colombia.</p>
         <div class="reveal cierre__botones">
           <a class="btn btn--crema" href="./cafes.html">Ver los cafés</a>
-          <a class="btn btn--borde" href="https://www.instagram.com/justo.experiencia/" target="_blank" rel="noopener">Instagram @justo.experiencia</a>
+          <a class="btn-ico btn-ico--crema" href="https://www.instagram.com/justo.experiencia/" target="_blank" rel="noopener" aria-label="Instagram @justo.experiencia" title="Instagram"><span class="ico ico--ig" aria-hidden="true"></span></a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="pie t-marca">
+    <footer class="pie t-marca">
     <div class="contenedor pie__grid">
       <div class="pie__marca">
         <img src="/img/footer.png" alt="Justo Experiencia Specialty" width="148" height="81" loading="lazy">
@@ -182,10 +187,10 @@ src="https://www.facebook.com/tr?id=1586245493268832&ev=PageView&noscript=1"
       </nav>
       <div>
         <h2 class="pie__titulo">Escríbenos</h2>
-        <ul>
-          <li><a href="https://wa.me/573161965960?text=Hola%2C%20quiero%20conocer%20los%20caf%C3%A9s%20de%20Justo%20y%20saber%20qu%C3%A9%20variedades%20hay%20disponibles." target="_blank" rel="noopener">WhatsApp +57 316 196 5960</a></li>
-          <li><a href="https://www.instagram.com/justo.experiencia/" target="_blank" rel="noopener">Instagram @justo.experiencia</a></li>
-        </ul>
+          <div class="pie__redes">
+             <a class="btn-ico btn-ico--crema" href="https://wa.me/573161965960?text=Hola%2C%20quiero%20conocer%20los%20caf%C3%A9s%20de%20Justo%20y%20saber%20qu%C3%A9%20variedades%20hay%20disponibles." target="_blank" rel="noopener" aria-label="WhatsApp +57 316 196 5960" title="WhatsApp"><span class="ico ico--wa" aria-hidden="true"></span></a>
+          <a class="btn-ico btn-ico--crema" href="https://www.instagram.com/justo.experiencia/" target="_blank" rel="noopener" aria-label="Instagram @justo.experiencia" title="Instagram"><span class="ico ico--ig" aria-hidden="true"></span></a>
+          </div>
       </div>
     </div>
     <div class="contenedor pie__legal">
@@ -194,6 +199,6 @@ src="https://www.facebook.com/tr?id=1586245493268832&ev=PageView&noscript=1"
     </div>
   </footer>
 
-  <a class="flotante" id="flotante" href="https://wa.me/573161965960?text=Hola%2C%20quiero%20conocer%20los%20caf%C3%A9s%20de%20Justo%20y%20saber%20qu%C3%A9%20variedades%20hay%20disponibles." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  <a class="flotante" id="flotante" href="https://wa.me/573161965960?text=Hola%2C%20quiero%20conocer%20los%20caf%C3%A9s%20de%20Justo%20y%20saber%20qu%C3%A9%20variedades%20hay%20disponibles." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" title="Escribir por WhatsApp"><span class="ico ico--wa" aria-hidden="true"></span></a>
 </body>
 </html>

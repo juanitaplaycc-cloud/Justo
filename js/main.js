@@ -95,14 +95,23 @@ function crearMedia(variedad, clase) {
   return media;
 }
 
-// Crea el botón de WhatsApp de una variedad
+// Crea el botón de WhatsApp de una variedad (solo el logo)
 function crearBotonPedido(variedad, clase) {
   const accion = accionDeVariedad(variedad);
-  const enlace = crear("a", clase, accion.texto);
+  const variante = clase && clase.includes("crema") ? "btn-ico--crema" : "btn-ico--borde";
+
+  const enlace = crear("a", `btn-ico ${variante}`);
   enlace.href = enlaceWhatsApp(accion.mensaje);
   enlace.target = "_blank";
   enlace.rel = "noopener";
-    enlace.dataset.variedad = variedad.nombre;
+  enlace.title = accion.texto;
+  enlace.setAttribute("aria-label", `${accion.texto} ${variedad.nombre} por WhatsApp`);
+  enlace.dataset.variedad = variedad.nombre;
+
+  const icono = crear("span", "ico ico--wa");
+  icono.setAttribute("aria-hidden", "true");
+  enlace.appendChild(icono);
+
   return enlace;
 }
 
@@ -356,21 +365,6 @@ function iniciarPortada() {
   }
 }
 
-// ============================================================
-// META PIXEL: registra un contacto cada vez que alguien toca un botón de WhatsApp
-// ============================================================
-function iniciarPixel() {
-  document.addEventListener("click", (evento) => {
-    const enlace = evento.target.closest('a[href^="https://wa.me/"]');
-    if (!enlace || typeof fbq !== "function") return;
-
-    fbq("track", "Contact", {
-      content_name: enlace.dataset.variedad || "General",
-      content_category: "WhatsApp",
-    });
-  });
-}
-
 
 // ============================================================
 // 7. INICIO
@@ -384,5 +378,4 @@ document.addEventListener("DOMContentLoaded", () => {
   escalonarGrupos();
   observarRevelados();
   iniciarPortada();
-    iniciarPixel();
 });
